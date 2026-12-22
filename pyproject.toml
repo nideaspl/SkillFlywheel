@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillflywheel"
+version = "0.1.0"
+description = "Local-first reusable skill registry and MCP server"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SkillFlywheel contributors" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "skills", "sqlite", "pandas", "local-first"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "anthropic>=0.40,<1",
+  "mcp>=1.0,<2",
+  "openai>=1.0,<2",
+  "pandas>=2.2,<3",
+  "pydantic>=2.9,<3",
+  "python-dotenv>=1.0,<2",
+  "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2,<2",
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "ruff>=0.8,<1",
+  "twine>=6,<7",
+]
+
+[project.scripts]
+skillflywheel = "skillflywheel.__main__:main"
+skillflywheel-openai-mcp = "skillflywheel.openai_mcp_demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
